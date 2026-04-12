@@ -13,7 +13,7 @@ WEBSITES = [
     {'url': 'https://github.com', 'name': 'github'}
 ]
 
-OUTPUT_DIR = Path('crawled-results-scrapling')
+OUTPUT_DIR = Path('crawled-results')
 
 def ensure_output_directory():
     """Create output directory if it doesn't exist"""

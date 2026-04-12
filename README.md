@@ -1,32 +1,39 @@
-# Web Crawler - cmlabs Backend Test
+# Web Crawler - cmlabs Backend Test (Scrapling Edition)
 
-Aplikasi crawler website yang dapat meng-crawl website tipe SPA (Single Page Application), SSR (Server-Side Rendering), dan PWA (Progressive Web App).
+Aplikasi crawler website yang dapat meng-crawl website tipe SPA (Single Page Application), SSR (Server-Side Rendering), dan PWA (Progressive Web App) menggunakan **Scrapling** - framework modern untuk Web Scraping.
 
 ## 🚀 Fitur
 
 - ✅ Crawling website SPA, SSR, dan PWA
-- ✅ Menangani JavaScript rendering menggunakan Puppeteer
-- ✅ Auto-scroll untuk trigger lazy loading content
+- ✅ Stealth mode dengan Scrapling's StealthyFetcher
+- ✅ Automatic network idle detection
+- ✅ Bypass anti-bot protection
 - ✅ Menyimpan hasil crawling dalam format HTML
 - ✅ Support untuk multiple websites sekaligus
 - ✅ Error handling yang baik
+- ✅ Blazing fast performance
 
 ## 📋 Requirements
 
-- Node.js (v14 atau lebih tinggi)
-- npm atau yarn
+- Python 3.10 atau lebih tinggi
+- pip
 
 ## 🔧 Instalasi
 
 1. Clone repository ini:
 ```bash
-git clone https://github.com/your-username/cmlabs-backend-crawler-freelance-test.git
+git clone https://github.com/PugarHuda/cmlabs-backend-crawler-freelance-test.git
 cd cmlabs-backend-crawler-freelance-test
 ```
 
 2. Install dependencies:
 ```bash
-npm install
+pip install -r requirements.txt
+```
+
+3. Install browser dependencies:
+```bash
+python -c "from scrapling.cli import install; install([], standalone_mode=False)"
 ```
 
 ## 🎯 Cara Penggunaan
@@ -34,26 +41,20 @@ npm install
 Jalankan crawler dengan perintah:
 
 ```bash
-npm start
-```
-
-atau
-
-```bash
-node index.js
+python crawler.py
 ```
 
 ## 📁 Struktur Project
 
 ```
 cmlabs-backend-crawler-freelance-test/
-├── index.js                 # Main crawler application
-├── package.json            # Project dependencies
-├── README.md              # Documentation
-└── crawled-results/       # Output directory (auto-generated)
-    ├── cmlabs.html       # Hasil crawl https://cmlabs.co
-    ├── sequence.html     # Hasil crawl https://sequence.day
-    └── github.html       # Hasil crawl website bebas
+├── crawler.py                  # Main crawler application
+├── requirements.txt            # Python dependencies
+├── README.md                   # Documentation
+└── crawled-results/            # Output directory (auto-generated)
+    ├── cmlabs.html            # Hasil crawl https://cmlabs.co
+    ├── sequence.html          # Hasil crawl https://sequence.day
+    └── github.html            # Hasil crawl website bebas
 ```
 
 ## 🌐 Website yang Di-crawl
@@ -64,62 +65,74 @@ cmlabs-backend-crawler-freelance-test/
 
 ## 🛠️ Teknologi yang Digunakan
 
-- **Node.js** - Runtime environment
-- **Puppeteer** - Headless browser untuk crawling
-- **ES6 Modules** - Modern JavaScript syntax
+- **Python** - Programming language
+- **Scrapling** - Modern Web Scraping framework
+- **StealthyFetcher** - Stealth mode crawler with anti-bot bypass
 
 ## 📝 Cara Kerja
 
-1. **Launch Browser**: Membuka headless Chrome browser
-2. **Navigate**: Mengunjungi URL target
-3. **Wait for Content**: Menunggu hingga network idle (semua resource loaded)
-4. **Auto Scroll**: Scroll otomatis untuk trigger lazy loading
-5. **Extract HTML**: Mengambil fully rendered HTML
-6. **Save File**: Menyimpan hasil ke file HTML
+1. **Stealth Mode**: Menggunakan StealthyFetcher untuk bypass anti-bot
+2. **Navigate**: Mengunjungi URL target dengan headless browser
+3. **Network Idle**: Menunggu hingga network idle (semua resource loaded)
+4. **Extract HTML**: Mengambil fully rendered HTML
+5. **Save File**: Menyimpan hasil ke file HTML
 
 ## 🎨 Konfigurasi
 
-Untuk menambah website yang ingin di-crawl, edit array `WEBSITES` di `index.js`:
+Untuk menambah website yang ingin di-crawl, edit array `WEBSITES` di `crawler.py`:
 
-```javascript
-const WEBSITES = [
-  { url: 'https://example.com', name: 'example' },
-  // tambahkan website lain di sini
-];
+```python
+WEBSITES = [
+    {'url': 'https://example.com', 'name': 'example'},
+    # tambahkan website lain di sini
+]
 ```
 
-## ⚙️ Browser Options
+## ⚙️ Scrapling Features
 
-Crawler menggunakan konfigurasi berikut untuk menangani berbagai tipe website:
+Scrapling menggunakan fitur-fitur canggih:
 
-- `headless: 'new'` - Mode headless terbaru
-- `--no-sandbox` - Disable sandbox untuk compatibility
-- `--disable-web-security` - Handle CORS issues
-- `networkidle2` - Wait hingga network activity minimal
+- **Stealth Mode** - Bypass anti-bot detection
+- **Network Idle** - Wait hingga semua resource loaded
+- **Headless Browser** - Chromium-based browser automation
+- **Timeout Management** - 60 detik timeout untuk website lambat
 
 ## 📊 Output
 
 Setiap website akan menghasilkan file HTML dengan nama sesuai konfigurasi:
+
 - File disimpan di folder `crawled-results/`
 - Format nama: `{name}.html`
 - Berisi fully rendered HTML termasuk dynamic content
 
 ## 🐛 Troubleshooting
 
-### Error: "Could not find Chrome"
-Install Chromium secara manual:
+### Error: "No module named scrapling"
+Install dependencies:
 ```bash
-npx puppeteer browsers install chrome
+pip install -r requirements.txt
+```
+
+### Error: Browser not found
+Install browser dependencies:
+```bash
+python -c "from scrapling.cli import install; install([], standalone_mode=False)"
 ```
 
 ### Timeout Error
-Tingkatkan timeout di `page.goto()`:
-```javascript
-await page.goto(url, {
-  waitUntil: 'networkidle2',
-  timeout: 90000 // increase to 90 seconds
-});
+Tingkatkan timeout di `crawler.py`:
+```python
+response = StealthyFetcher.fetch(
+    url,
+    timeout=90000  # increase to 90 seconds
+)
 ```
+
+## 🔗 Scrapling Resources
+
+- **GitHub**: https://github.com/D4Vinci/Scrapling
+- **Documentation**: https://scrapling.readthedocs.io/
+- **PyPI**: https://pypi.org/project/scrapling/
 
 ## 📄 License
 
